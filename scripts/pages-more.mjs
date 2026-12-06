@@ -1,4 +1,5 @@
 import { site } from "./config.mjs";
+import { imgAttrs } from "./imgdim.mjs";
 import { esc, ico, btn, lnk, crumbs, faqBlock } from "./layout.mjs";
 import { founderBlock, deskBlock, processBlock, ctaBand, pageHero } from "./blocks.mjs";
 
@@ -52,7 +53,7 @@ ${pageHero({
     <div class="bento">
       ${SERVICES.map(
         ([n, d, img, alt], i) => `<div class="tile ${i === 0 ? "tile--wide" : i === 1 ? "tile--tall" : "tile--third"}">
-        <img src="${img}" width="1200" height="900" alt="${esc(alt)}" loading="lazy" decoding="async">
+        <img src="${img}" ${imgAttrs(img)} alt="${esc(alt)}" loading="lazy" decoding="async">
         <span class="tile__idx">0${i + 1}</span>
         <span class="tile__body"><h3>${esc(n)}</h3><p>${esc(d)}</p></span>
       </div>`
@@ -161,7 +162,7 @@ ${pageHero({
 
 <section class="sec sec--light">
   <div class="wrap split">
-    <div class="rv"><div class="frame"><img src="/img/cars/muscle-mustang.webp" width="1200" height="900" alt="Punane Ford Mustang Mach 1 maanteel" loading="lazy" decoding="async"></div></div>
+    <div class="rv"><div class="frame"><img src="/img/cars/muscle-mustang.webp" ${imgAttrs("/img/cars/muscle-mustang.webp")} alt="Punane Ford Mustang Mach 1 maanteel" loading="lazy" decoding="async"></div></div>
     <div class="rv">
       <span class="kicker kicker--light">Läbipaistev hind</span>
       <h2 class="d1" style="margin-top:1rem">Summa on teada<br><span class="mark">enne oksjonit</span></h2>
@@ -230,7 +231,7 @@ ${pageHero({
     <div class="rv">
       <div class="shell">
         <div class="shell__core">
-          <img src="${site.founder.portrait}" width="824" height="1100" alt="${esc(site.founder.first)}, ${esc(site.name)} asutaja" loading="lazy" decoding="async">
+          <img src="${site.founder.portrait}" ${imgAttrs(site.founder.portrait)} alt="${esc(site.founder.first)}, ${esc(site.name)} asutaja" loading="lazy" decoding="async">
           <div class="founder__tag">
             <span><b>${esc(site.founder.fullName)}</b><span>${esc(site.founder.role)}</span></span>
             <span class="sig"><i></i>Vastab ise</span>
@@ -281,6 +282,10 @@ ${ctaBand({ title: "Helista ja küsi. Vastan ise.", text: "Tööpäeviti vastan 
 
 /* ============================ KKK ============================ */
 const ALL_FAQ = [
+  ["Kas saab auto USA-st tuua, ilma et ma ise kohale lähen?", "Jah, ja nii see tavaliselt käibki. Sina ütled mudeli ja eelarve, meie pakume oksjonil, korraldame veo, vormistame tolli ja annad auto üle Eestis. Ameerikasse sõitma ei pea."],
+  ["Mis on Copart ja IAAI ning kas eraisik saab sealt osta?", "Need on USA kaks suurimat autooksjonit. Eraisik ei saa seal otse pakkuda, sest vaja on litsentsi ja kohalikku deposiiti. Meie oleme litsentseeritud ostja ja pakume sinu eest."],
+  ["Kas toote ka Dodge Rami, Jeep Wranglerit või Teslat?", "Jah. Dodge RAM 1500, Jeep Wrangler, Ford F-150, Chevrolet Silverado ja Tesla on kõik tavalised tellimused. Kui mudelit USA-s müüakse, saame selle tuua."],
+  ["Mille poolest erineb USA auto Euroopa omast?", "Peamiselt tuledes, spidomeetris ja mõnikord küttes. Tüübikinnituse käigus viime tuled Euroopa nõuetesse, kontrollime kilomeetrinäitu ja laseme tehnoülevaatuse. Need tööd on teenuse hinna sees."],
   ["Kui palju maksab auto tellimine Ameerikast?", "Lõpphind koosneb oksjonihinnast, transpordist, tollimaksust, käibemaksust, tüübikinnitusest ja teenustasust. Tavaliselt lisandub ostuhinnale kokku 35–40%. Kõik kulud on lahti kirjutatud <a href=\"/hinnakiri/\" style=\"color:var(--brand-text)\">hinnakirja lehel</a>."],
   ["Kui kaua võtab auto toomine Ameerikast Eestisse aega?", "Tavaliselt 8–12 nädalat oksjoni võitmisest kuni Eesti numbrimärkideni: 2–4 nädalat kulub transpordile sadamasse, 3–5 nädalat mereveole ja 2–3 nädalat tollile, tüübikinnitusele ning registreerimisele."],
   ["Kas ma pean ise oksjonikonto avama?", "Ei. Meil on litsents Coparti ja IAAI oksjonitel osalemiseks. Sina ei pea oksjonimajas registreeruma, sinna deposiiti maksma ega inglise keeles suhtlema."],
@@ -363,7 +368,7 @@ ${pageHero({
     <div class="rv">
       <h2 class="d3">Päringuvorm</h2>
       <p class="prose" style="margin-top:.7rem;font-size:.93rem">Mida täpsem on soov, seda kiiremini leiame õige auto. Kui sa veel ei tea täpset mudelit, kirjuta lihtsalt eelarve ja kasutusotstarve.</p>
-      <form class="form" style="margin-top:1.6rem" action="/aitah/" method="post" name="paring" data-netlify="true" netlify-honeypot="company">
+      <form class="form" style="margin-top:1.6rem" action="/vorm/" method="post" name="paring">
         <input type="hidden" name="form-name" value="paring">
         <p hidden><label>Jäta tühjaks <input name="company"></label></p>
         <div class="form__row">
@@ -397,7 +402,7 @@ ${pageHero({
 
       <div class="shell" style="margin-top:1.8rem">
         <div class="shell__core">
-          <img src="${site.founder.portrait}" width="824" height="1100" alt="${esc(site.founder.first)}, ${esc(site.name)} asutaja" loading="lazy" decoding="async">
+          <img src="${site.founder.portrait}" ${imgAttrs(site.founder.portrait)} alt="${esc(site.founder.first)}, ${esc(site.name)} asutaja" loading="lazy" decoding="async">
           <div class="founder__tag">
             <span><b>${esc(site.founder.fullName)}</b><span>${esc(site.founder.role)}</span></span>
             <span class="sig"><i></i>Vastab ise</span>

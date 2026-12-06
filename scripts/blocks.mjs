@@ -1,4 +1,5 @@
 import { site, categories } from "./config.mjs";
+import { imgAttrs } from "./imgdim.mjs";
 import { esc, ico, btn, lnk } from "./layout.mjs";
 
 /* ---------------- founder trust block ---------------- */
@@ -8,7 +9,7 @@ export const founderBlock = ({ light = false, compact = false } = {}) => `
     <div class="rv">
       <div class="shell">
         <div class="shell__core">
-          <img src="${site.founder.portrait}" width="824" height="1100"
+          <img src="${site.founder.portrait}" ${imgAttrs(site.founder.portrait)}
                alt="${esc(site.founder.first)}, ${esc(site.name)} asutaja, halli tõmblukuga kampsunis" loading="lazy" decoding="async">
           <div class="founder__tag">
             <span><b>${esc(site.founder.fullName)}</b><span>${esc(site.founder.role)}</span></span>
@@ -58,7 +59,7 @@ export const deskBlock = () => `
     </div>
     <div class="rv">
       <div class="frame">
-        <img src="${site.founder.desk}" width="1600" height="1200"
+        <img src="${site.founder.desk}" ${imgAttrs(site.founder.desk)}
              alt="${esc(site.founder.first)} arvuti taga, ekraanil Coparti oksjonikuulutus Mercedes-Benz CLA 250 andmetega" loading="lazy" decoding="async">
         <span class="frame__chip">Coparti oksjon · päris ekraanipilt</span>
       </div>
@@ -107,7 +108,7 @@ export const bentoBlock = ({ heading = true } = {}) => {
   const tiles = categories
     .map(
       (c, i) => `<a class="tile ${spans[i] || "tile--third"}" href="/ameerika-autod/${c.slug}/">
-      <img src="${c.img}" width="1200" height="900" alt="${esc(c.alt)}" loading="lazy" decoding="async">
+      <img src="${c.img}" ${imgAttrs(c.img)} alt="${esc(c.alt)}" loading="lazy" decoding="async">
       <span class="tile__idx">0${i + 1}</span>
       <span class="tile__body">
         <h3>${esc(c.label)}</h3>
@@ -119,7 +120,7 @@ export const bentoBlock = ({ heading = true } = {}) => {
     .join("");
 
   const promo = `<a class="tile tile--third" href="/telli-auto-ameerikast/">
-      <img src="/img/cars/ship-cars.webp" width="1200" height="900" alt="Autod laeva tekil ookeanil" loading="lazy" decoding="async">
+      <img src="/img/cars/ship-cars.webp" ${imgAttrs("/img/cars/ship-cars.webp")} alt="Autod laeva tekil ookeanil" loading="lazy" decoding="async">
       <span class="tile__idx">05</span>
       <span class="tile__body">
         <h3>Midagi muud?</h3>
@@ -137,7 +138,7 @@ export const bentoBlock = ({ heading = true } = {}) => {
         <span class="kicker">Mida me toome</span>
         <h2 class="d1" style="margin-top:1rem">Ameerika autod,<br>mida Eesti turul<br><span class="mark">lihtsalt ei ole</span></h2>
       </div>
-      <p>Maasturid, pikapid, muskelautod ja elektriautod. Kui mudelit Euroopas ametlikult ei müüda, on import ainus võimalus sellega Eestis sõita.</p>
+      <p>Maasturid, pikapid, muskelautod ja elektriautod.</p>
     </div>`
         : `<h2 class="vh">Ameerika autode kategooriad</h2>`
     }
@@ -154,7 +155,7 @@ export const ctaBand = ({
   alt = "Autovedu poolhaagisel maanteel",
 } = {}) => `
 <section class="band">
-  <div class="band__bg" aria-hidden="true"><img src="${img}" width="1400" height="700" alt="" loading="lazy" decoding="async"></div>
+  <div class="band__bg" aria-hidden="true"><img src="${img}" ${imgAttrs(img)} alt="" loading="lazy" decoding="async"></div>
   <div class="wrap band__in">
     <div class="rv">
       <span class="kicker">Alusta siit</span>
@@ -171,7 +172,7 @@ export const ctaBand = ({
 /* ---------------- page hero for inner pages ---------------- */
 export const pageHero = ({ kicker, h1, lede, img, alt, trailHtml }) => `
 <section class="phero">
-  <div class="phero__media" aria-hidden="true"><img src="${img}" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="phero__media" aria-hidden="true"><img src="${img}" ${imgAttrs(img)} alt="" fetchpriority="high" decoding="async"></div>
   <div class="phero__veil" aria-hidden="true"></div>
   <div class="wrap phero__in">
     ${trailHtml}

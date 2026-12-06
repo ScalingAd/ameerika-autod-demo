@@ -1,4 +1,5 @@
 import { site, categories } from "./config.mjs";
+import { imgAttrs } from "./imgdim.mjs";
 import { esc, ico, btn, lnk, crumbs, faqBlock } from "./layout.mjs";
 import { founderBlock, deskBlock, processBlock, bentoBlock, ctaBand, pageHero, steps } from "./blocks.mjs";
 
@@ -19,7 +20,7 @@ export const home = () => ({
   body: `
 <section class="hero">
   <div class="hero__amb" aria-hidden="true">
-    <img src="/img/cars/hero-raptor.webp" width="1400" height="1050" alt="" fetchpriority="high" decoding="async">
+    <img src="/img/cars/hero-raptor.webp" ${imgAttrs("/img/cars/hero-raptor.webp")} alt="" fetchpriority="high" decoding="async">
   </div>
   <div class="hero__veil" aria-hidden="true"></div>
   <div class="wrap hero__in">
@@ -27,7 +28,7 @@ export const home = () => ({
 
       <div>
         <h1 class="d-hero">Ameerika<br>autod otse<br><span class="mark">Eestisse</span></h1>
-        <p class="hero__sub">Toome sinu valitud auto Ameerikast Eestisse. Ostame, transpordime, vormistame tollis ja registreerime, sina suhtled kogu aeg ühe inimesega.</p>
+        <p class="hero__sub">Toome sinu valitud auto Ameerikast Eestisse. Ostame, transpordime, vormistame tollis ja registreerime.</p>
       </div>
 
       <div class="hero__acts">
@@ -37,7 +38,7 @@ export const home = () => ({
       <aside class="heroform">
         <div class="heroform__core">
           <h2>Küsi pakkumist</h2>
-          <form class="form" action="/aitah/" method="post" name="kiirparing" data-netlify="true" netlify-honeypot="company">
+          <form class="form" action="/vorm/" method="post" name="kiirparing">
             <input type="hidden" name="form-name" value="kiirparing">
             <p hidden><label>Jäta tühjaks <input name="company"></label></p>
             <div class="field">
@@ -75,13 +76,12 @@ export const home = () => ({
 <section class="sec sec--tight sec--raise">
   <div class="wrap trust rv">
     <div class="trust__face">
-      <img src="${site.founder.portrait}" width="824" height="1100"
+      <img src="${site.founder.portrait}" ${imgAttrs(site.founder.portrait)}
            alt="${esc(site.founder.first)}, ${esc(site.name)} asutaja" loading="lazy" decoding="async">
     </div>
     <div>
       <span class="trust__who">${esc(site.founder.fullName)}</span>
       <span class="trust__role">${esc(site.founder.role)} &middot; ${esc(site.legalName)}</span>
-      <p class="trust__quote">Oksjonil pakun ma ise. Kui auto ajalugu mulle ei meeldi, jätan pakkumata.</p>
       <div class="trust__meta">
         <span>${ico.check}Vastab ise igale päringule</span>
         <span>${ico.check}CARFAX-i ja NMVTIS-i kontroll enne iga ostu</span>
@@ -89,7 +89,7 @@ export const home = () => ({
       </div>
     </div>
     <div style="align-self:stretch;display:flex;align-items:center">
-      ${btn("Loe Reinu lugu", "/meist/", "ghost")}
+      ${btn("Loe minust", "/meist/", "ghost")}
     </div>
   </div>
 </section>
@@ -130,7 +130,7 @@ ${bentoBlock()}
         <div class="prow"><dt>Toll, KM, vormistus</dt><dd>9 180 &euro;</dd></div>
         <div class="prow prow--total prow--head"><dt>Kokku Eestis</dt><dd>44 530 &euro;</dd></div>
       </dl>
-      <p class="form__note" style="margin-top:.9rem">Näidisarvutus, mitte pakkumine.</p>
+      <p class="form__note" style="margin-top:.9rem">Näidisarvutus.</p>
     </div>
   </div>
 </section>
@@ -168,16 +168,16 @@ const HOME_FAQ = [
 /* ============================ TELLI AUTO (money page) ============================ */
 export const order = () => ({
   path: "/telli-auto-ameerikast/",
-  title: "Telli autod Ameerikast · hinnad ja tarneaeg",
+  title: "Auto toomine Ameerikast (USA-st) · hind ja tarneaeg",
   description:
-    "Telli autod Ameerikast ilma oksjonikonto ja tolliprobleemideta. Kuus sammu oksjonist Eesti numbrimärkideni, läbipaistev hind, üks kontaktisik.",
+    "Auto toomine Ameerikast ilma oksjonikonto ja tolliprobleemideta. Kuus sammu oksjonist Eesti numbrimärkideni, läbipaistev hind, üks kontaktisik.",
   ogImage: "/img/cars/carrier-truck.webp",
   trail: [{ href: "/", label: "Avaleht" }, { href: "/telli-auto-ameerikast/", label: "Telli auto Ameerikast" }],
   faq: ORDER_FAQ,
   body: `
 ${pageHero({
   kicker: "Täisteenus",
-  h1: 'Telli auto<br>Ameerikast <span class="mark">ühe partneriga</span>',
+  h1: 'Auto toomine<br>Ameerikast <span class="mark">ühe partneriga</span>',
   lede: "Sina ütled, millist autot soovid ja kui palju oled valmis maksma. Meie ostame, toome, vormistame ja registreerime selle. Saad auto kätte Eesti numbrimärkide ja kehtiva tehnoülevaatusega.",
   img: "/img/cars/carrier-truck.webp",
   alt: "",
@@ -287,7 +287,7 @@ ${bentoBlock({ heading: false })}
       </ul>
       <div style="margin-top:1.9rem">${btn("Vaata, millest hind koosneb", "/hinnakiri/", "outline-light")}</div>
     </div>
-    <div class="rv"><div class="frame"><img src="/img/cars/camaro-blue.webp" width="1200" height="900" alt="Sinine Chevrolet Camaro maanteel" loading="lazy" decoding="async"></div></div>
+    <div class="rv"><div class="frame"><img src="/img/cars/camaro-blue.webp" ${imgAttrs("/img/cars/camaro-blue.webp")} alt="Sinine Chevrolet Camaro maanteel" loading="lazy" decoding="async"></div></div>
   </div>
 </section>
 
@@ -372,7 +372,7 @@ ${pageHero({
 
 <section class="sec sec--tight sec--raise">
   <div class="wrap split">
-    <div class="rv"><div class="frame"><img src="${c.img}" width="1200" height="900" alt="${esc(c.alt)}" loading="lazy" decoding="async"><span class="frame__chip">${esc(c.label)}</span></div></div>
+    <div class="rv"><div class="frame"><img src="${c.img}" ${imgAttrs(c.img)} alt="${esc(c.alt)}" loading="lazy" decoding="async"><span class="frame__chip">${esc(c.label)}</span></div></div>
     <div class="rv">
       <span class="kicker">Mudelid, mida toome</span>
       <h2 class="d2" style="margin-top:1rem">Enim küsitud mudelid</h2>
@@ -411,7 +411,7 @@ ${founderBlock({ light: true, compact: true })}
       ${others
         .map(
           (o, n) => `<a class="tile tile--third" href="/ameerika-autod/${o.slug}/">
-        <img src="${o.img}" width="1200" height="900" alt="${esc(o.alt)}" loading="lazy" decoding="async">
+        <img src="${o.img}" ${imgAttrs(o.img)} alt="${esc(o.alt)}" loading="lazy" decoding="async">
         <span class="tile__idx">0${n + 1}</span>
         <span class="tile__body"><h3>${esc(o.label)}</h3><p>${esc(o.short)}</p><span class="tile__go">Vaata${ico.right}</span></span>
       </a>`

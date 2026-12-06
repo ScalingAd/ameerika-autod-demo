@@ -48,6 +48,7 @@ export const nav = [
   { href: "/ameerika-autod/", label: "Ameerika autod", note: "Maasturid, pikapid, muskelautod" },
   { href: "/telli-auto-ameerikast/", label: "Telli auto", note: "Kuidas tellimine käib" },
   { href: "/teenused/", label: "Teenused", note: "Ost, transport, toll, registreerimine" },
+  { href: "/blogi/", label: "Blogi", note: "Kulud, tollimaks, mudelivalik" },
   { href: "/hinnakiri/", label: "Hinnad", note: "Kui palju auto kokku maksab" },
   { href: "/meist/", label: "Meist", note: "Kes sinu auto ostab" },
   { href: "/kontakt/", label: "Kontakt", note: "Küsi pakkumist" },

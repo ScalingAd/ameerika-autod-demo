@@ -1,13 +1,22 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from "node:fs";
 import { site, nav, footerNav } from "./config.mjs";
 
 /* content hash so a CSS/JS change always ships a fresh URL past the 7-day cache */
+// Resolved with path joins rather than new URL(..., import.meta.url): Turbopack
+// treats that pattern as a static asset reference and fails to bundle it.
+const PUBLIC_DIR = (() => {
+  const here = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
+  return existsSync(join(here, "css", "site.css")) ? here : join(process.cwd(), "public");
+})();
+
 const assetV = (rel) => {
   try {
-    return createHash("sha1").update(readFileSync(new URL("../" + rel, import.meta.url))).digest("hex").slice(0, 8);
-  } catch {
-    return "0";
+    return createHash("sha1").update(readFileSync(join(PUBLIC_DIR, rel))).digest("hex").slice(0, 8);
+  } catch (err) {
+    throw new Error(`Cannot hash ${rel} for cache busting: ${err.message}`);
   }
 };
 const V_CSS = assetV("css/site.css");
@@ -248,6 +257,13 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link rel="preload" as="font" type="font/woff2" href="/fonts/GoogleSansFlex.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=${V_CSS}">
 ${ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zk4chq9wp5");
+</script>
 </head>
 <body>
 <a class="skip" href="#sisu">Liigu sisu juurde</a>

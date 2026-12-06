@@ -6,7 +6,8 @@ import { page } from "./layout.mjs";
 import { home, order, hub, categoryPages } from "./pages-core.mjs";
 import { services, pricing, about, faqPage, contact, thanks, notFound } from "./pages-more.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+// Output goes to public/, which the Next.js app serves. Markup is unchanged.
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 
 const defs = [
   home(), order(), hub(), ...categoryPages(),
@@ -31,121 +32,60 @@ for (const d of defs) {
   written.push({ path: d.path, rel, bytes: Buffer.byteLength(html), noindex: !!d.noindex, title: d.title, desc: d.description });
 }
 
-/* ---- sitemap ---- */
-const today = new Date().toISOString().slice(0, 10);
-const prio = (p) => (p === "/" ? "1.0" : p === "/telli-auto-ameerikast/" || p === "/ameerika-autod/" ? "0.9" : p.split("/").length > 3 ? "0.7" : "0.8");
-const indexable = written.filter((w) => !w.noindex);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable
-  .map(
-    (w) => `  <url>
-    <loc>${site.origin}${w.path}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${w.path === "/" ? "weekly" : "monthly"}</changefreq>
-    <priority>${prio(w.path)}</priority>
-  </url>`
-  )
+/* ---- llms.txt: a plain-text map for AI answer engines ---- */
+await writeFile(
+  join(root, "llms.txt"),
+  `# ${site.name}
+
+> ${site.legalName} toob eritellimusel sõidukeid USA ja Kanada oksjonitelt Eestisse.
+> Hange, ookeanivedu, tollivormistus, tüübikinnitus ja registreerimine. Üks kontaktisik algusest lõpuni.
+> Registreeritud ${site.founded.slice(0, 4)}. Äriregistri kood ${site.regNo}. Teenindame kogu Eestit.
+
+## Lehed
+${written
+  .filter((w) => !w.noindex)
+  .map((w) => `- [${w.title}](${site.origin}${w.path}): ${w.desc}`)
   .join("\n")}
-</urlset>
-`;
-await writeFile(join(root, "sitemap.xml"), sitemap, "utf8");
+- [Blogi](${site.origin}/blogi/): artiklid kuludest, tollist, oksjonitest ja mudelivalikust
 
-/* ---- robots ---- */
-await writeFile(
-  join(root, "robots.txt"),
-  site.staging
-    ? `# EELVAADE. Indekseerimine blokeeritud, kuni sait on päris domeenil
-# ja kohatäited on asendatud. Lülita välja: site.staging = false.
-User-agent: *
-Disallow: /
-`
-    : `User-agent: *
-Allow: /
-Disallow: /aitah/
+## Kontakt
+- Telefon: ${site.phone}
+- E-post: ${site.email}
 
-Sitemap: ${site.origin}/sitemap.xml
+## Täielik loend
+- [Sitemap](${site.origin}/sitemap.xml)
 `,
   "utf8"
 );
 
-/* ---- netlify ---- */
+/* ---- indexable page list ----
+   sitemap.xml and robots.txt are served by the Next app (src/app/sitemap.ts,
+   src/app/robots.ts) so blog posts can be included. This just records which
+   generated pages belong in them. */
+const indexable = written.filter((w) => !w.noindex);
 await writeFile(
-  join(root, "netlify.toml"),
-  `# Autod Ameerikast: static site, no build step at deploy time.
-[build]
-  publish = "."
-  command = ""
-
-[[headers]]
-  for = "/img/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/fonts/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Access-Control-Allow-Origin = "*"
-
-[[headers]]
-  for = "/css/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/js/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "SAMEORIGIN"
-${
-  site.staging
-    ? `    X-Robots-Tag = "noindex, nofollow"
-`
-    : ""
-}`,
+  join(root, "..", "sitemap-pages.json"),
+  JSON.stringify(indexable.map((w) => w.path), null, 2),
   "utf8"
 );
 
-/* ---- redirects: common misspellings / alternates -> canonical ---- */
-await writeFile(
-  join(root, "_redirects"),
-  `/index.html            /                              301!
-/telli-auto/           /telli-auto-ameerikast/        301
-/telli-autod-ameerikast/ /telli-auto-ameerikast/      301
-/autod-ameerikast/     /ameerika-autod/               301
-/ameerika-auto/        /ameerika-autod/               301
-/maasturid/            /ameerika-autod/maasturid/     301
-/pikapid/              /ameerika-autod/pikapid/       301
-/lihasautod/           /ameerika-autod/muskelautod/   301
-/muskelautod/          /ameerika-autod/muskelautod/   301
-/ameerika-autod/lihasautod/ /ameerika-autod/muskelautod/ 301
-/elektriautod/         /ameerika-autod/elektriautod/  301
-/hinnad/               /hinnakiri/                    301
-/faq/                  /kkk/                          301
-/about/                /meist/                        301
-/contact/              /kontakt/                      301
-/*                     /404.html                      404
-`,
-  "utf8"
-);
+/* Netlify config and _redirects are gone: Railway does not read them.
+   The redirect rules now live in next.config.mjs. */
 
 /* ---- link integrity check ---- */
 const valid = new Set(written.map((w) => w.path));
 valid.add("/404.html");
+// Served by the Next app rather than generated here, so the checker has to be
+// told they exist: /blogi/ and every post under it.
+const APP_ROUTES = [/^\/blogi\//, /^\/admin\b/];
+const servedByApp = (href) => APP_ROUTES.some((re) => re.test(href));
 const problems = [];
 for (const w of written) {
   const html = await (await import("node:fs/promises")).readFile(join(root, w.rel), "utf8");
   const hrefs = [...html.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]);
   for (const h of new Set(hrefs)) {
     if (h.startsWith("/css/") || h.startsWith("/js/") || h.startsWith("/img/") || h.startsWith("/fonts/")) continue;
-    if (!valid.has(h)) problems.push(`${w.path} -> ${h}`);
+    if (!valid.has(h) && !servedByApp(h)) problems.push(`${w.path} -> ${h}`);
   }
   const srcs = [...html.matchAll(/src="(\/[^"?]*)"/g)].map((m) => m[1]);
   for (const s of new Set(srcs)) {
