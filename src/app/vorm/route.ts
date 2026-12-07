@@ -96,10 +96,15 @@ export async function POST(req: Request) {
   }
 
   const key = process.env.RESEND_API_KEY
-  const to = process.env.LEAD_TO_EMAIL
+  // LEAD_TO_EMAIL takes a comma or semicolon separated list, so the client and
+  // the agency both get the enquiry without anyone having to forward it on.
+  const to = (process.env.LEAD_TO_EMAIL || '')
+    .split(/[,;]/)
+    .map((a) => a.trim())
+    .filter(Boolean)
   const from = process.env.LEAD_FROM_EMAIL
 
-  if (key && to && from) {
+  if (key && to.length && from) {
     const rows = FIELDS.filter(([k]) => (data[k] || '').trim())
       .map(([k, label]) => `${label}: ${String(data[k]).trim()}`)
       .join('\n')
@@ -122,7 +127,7 @@ ${FIELDS.filter(([k]) => (data[k] || '').trim())
       const { error } = await resend.emails.send(
         {
           from,
-          to: [to],
+          to,
           subject: `Uus päring: ${nimi}${data.soov ? ` — ${String(data.soov).slice(0, 60)}` : ''}`,
           text: `Uus päring saidilt ameerikaautod.ee\n\n${rows}\n`,
           html,
