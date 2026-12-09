@@ -2,8 +2,11 @@ import { readFile, readdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+// Only the generated pages. netlify/ holds the blog shells, whose <h1> and
+// body arrive at runtime from the function, so auditing them is meaningless.
+const pagesDir = join(root, "public");
 
-async function htmlFiles(dir = root, acc = []) {
+async function htmlFiles(dir = pagesDir, acc = []) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     if (e.name.startsWith(".") || e.name === "node_modules" || e.name === "scripts") continue;
     const p = join(dir, e.name);
