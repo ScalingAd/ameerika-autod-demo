@@ -50,6 +50,10 @@ export const home = () => ({
               <input id="h-tel" name="telefon" type="tel" autocomplete="tel" required>
             </div>
             <div class="field">
+              <label for="h-epost">E-post</label>
+              <input id="h-epost" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
               <label for="h-auto">Soovitud auto</label>
               <input id="h-auto" name="soov" type="text" required>
             </div>
