@@ -9,7 +9,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "audit": "node scripts/audit.mjs",
-    "serve": "node scripts/serve.mjs 4300"
+    "serve": "node scripts/serve.mjs 4300",
+    "soro:key": "node scripts/soro-key.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^8.1.0",

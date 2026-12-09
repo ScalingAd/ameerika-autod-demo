@@ -11,6 +11,9 @@ import { getStore } from '@netlify/blobs'
  * the SORO_API_KEY environment variable. Do NOT choose FTP: Netlify has no FTP
  * server, so that mode cannot work here.
  *
+ * The key must look like the plugin's own: "soro_" + 64 hex characters, which
+ * is what `npm run soro:key` prints. Soro's form expects that shape.
+ *
  *   POST /wp-json/soro/v1/publish
  *   GET  /wp-json/soro/v1/verify
  *   POST /wp-json/soro/v1/setup-indexnow
@@ -93,7 +96,8 @@ export default async (req) => {
   }
 
   if (path.endsWith('/verify')) {
-    return json({ success: true, site_name: 'Autod Ameerikast', site_url: SITE, version: '1.0.0' })
+    // Matches the version the real plugin reports, in case Soro checks it.
+    return json({ success: true, site_name: 'Autod Ameerikast', site_url: SITE, version: '1.5.0' })
   }
 
   if (path.endsWith('/setup-indexnow')) {

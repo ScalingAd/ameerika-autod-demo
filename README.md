@@ -159,3 +159,27 @@ Sõidukifotod on Unsplashist (vaba litsents, atributsioon ei ole kohustuslik).
 Asenda need kliendi päris autodega niipea, kui need olemas on — päris fotod
 toovad sellel turul oluliselt rohkem päringuid kui stokifotod.
 Reinu kaks fotot on kliendi omad.
+
+## Soro (blogi automaatika)
+
+Soro kirjutab iga päev artikli ja postitab selle saidile. Netlifyl ei ole
+FTP-serverit, nii et Soro FTP-režiim siin ei tööta. Selle asemel vastab sait
+nende WordPressi plugina otspunktidele, mille `netlify/functions/soro.mjs`
+implementeerib.
+
+Seadistamine:
+
+1. Genereeri võti: `npm run soro:key` (kuju `soro_` + 64 hex, nagu plugin ise teeb)
+2. Netlify -> Site configuration -> Environment variables -> `SORO_API_KEY` = see võti
+3. Deploy
+4. Soros: Settings -> Connect -> **WordPress** (mitte FTP). Sisesta saidi URL ja
+   sama võti. Plugina paigaldamise sammu (nr 2) ei ole vaja, WordPressi ei ole.
+
+Artiklid salvestatakse Netlify Blobsi, mitte gitti. Uus artikkel on live kohe,
+ilma buildita. `netlify/functions/blog.mjs` renderdab `/blogi/`, artiklilehed
+ja `sitemap.xml`.
+
+Kontroll pärast deploy'd:
+
+    curl -H "X-Soro-Key: $SORO_API_KEY" https://ameerikaautod.ee/wp-json/soro/v1/verify
+
