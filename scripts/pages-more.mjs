@@ -368,7 +368,7 @@ ${pageHero({
     <div class="rv">
       <h2 class="d3">Päringuvorm</h2>
       <p class="prose" style="margin-top:.7rem;font-size:.93rem">Mida täpsem on soov, seda kiiremini leiame õige auto. Kui sa veel ei tea täpset mudelit, kirjuta lihtsalt eelarve ja kasutusotstarve.</p>
-      <form class="form" style="margin-top:1.6rem" action="/vorm/" method="post" name="paring">
+      <form class="form" style="margin-top:1.6rem" action="/aitah/" method="post" name="paring" data-netlify="true" netlify-honeypot="company">
         <input type="hidden" name="form-name" value="paring">
         <p hidden><label>Jäta tühjaks <input name="company"></label></p>
         <div class="form__row">

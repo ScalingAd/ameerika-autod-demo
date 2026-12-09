@@ -58,13 +58,168 @@ ${written
   "utf8"
 );
 
+/* ---- netlify config (repo root, not the publish dir) ---- */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https:",
+  "font-src 'self'",
+  "connect-src 'self' https://*.clarity.ms",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join("; ");
+
+await writeFile(
+  join(root, "..", "netlify.toml"),
+  `# Autod Ameerikast. Static pages are generated into public/ by scripts/build.mjs.
+# Two functions handle everything that cannot be static: Soro's publishing
+# endpoints and the blog they fill.
+[build]
+  publish = "public"
+  command = "node scripts/build.mjs"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["netlify/blog-post.html", "netlify/blog-index.html", "netlify/pages.json", "public/404.html"]
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "${CSP}"
+`,
+  "utf8"
+);
+
+/* ---- redirects. First match wins, so the 404 catch-all stays last.
+       None of these are forced, so a real file in public/ always wins:
+       that is what keeps robots.txt and llms.txt static while an
+       IndexNow <key>.txt falls through to the function. ---- */
+await writeFile(
+  join(root, "_redirects"),
+  `# Soro publishing endpoints
+/wp-json/soro/v1/*       /.netlify/functions/soro    200
+
+# Blog, rendered from what Soro has published
+/blogi                   /.netlify/functions/blog    200
+/blogi/*                 /.netlify/functions/blog    200
+/sitemap.xml             /.netlify/functions/blog    200
+
+# Legacy URLs
+/index.html              /                              301!
+/telli-auto/             /telli-auto-ameerikast/        301
+/telli-autod-ameerikast/ /telli-auto-ameerikast/        301
+/autod-ameerikast/       /ameerika-autod/               301
+/ameerika-auto/          /ameerika-autod/               301
+/maasturid/              /ameerika-autod/maasturid/     301
+/pikapid/                /ameerika-autod/pikapid/       301
+/lihasautod/             /ameerika-autod/muskelautod/   301
+/muskelautod/            /ameerika-autod/muskelautod/   301
+/ameerika-autod/lihasautod/ /ameerika-autod/muskelautod/ 301
+/elektriautod/           /ameerika-autod/elektriautod/  301
+/hinnad/                 /hinnakiri/                    301
+/faq/                    /kkk/                          301
+/about/                  /meist/                        301
+/contact/                /kontakt/                      301
+
+# Last resort. Netlify has no redirect pattern that matches "<key>.txt" in a
+# single segment, so anything still unmatched goes to the function: it serves
+# the IndexNow key file, or the real 404 page for everything else. Unforced,
+# so every file that exists in public/ is still served straight from the CDN.
+/*                       /.netlify/functions/soro       200
+`,
+  "utf8"
+);
+
+/* ---- robots.txt ---- */
+const AI_BOTS = [
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User",
+  "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended",
+  "Applebot-Extended", "CCBot", "meta-externalagent",
+];
+await writeFile(
+  join(root, "robots.txt"),
+  site.staging
+    ? `User-agent: *\nDisallow: /\n`
+    : [
+        ...["*", ...AI_BOTS].map(
+          (ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /aitah/\n`
+        ),
+        `Sitemap: ${site.origin}/sitemap.xml\n`,
+      ].join("\n"),
+  "utf8"
+);
+
+/* ---- page shells the blog function fills in, so the blog can never drift
+       away from the rest of the site ---- */
+await mkdir(join(root, "..", "netlify"), { recursive: true });
+await writeFile(
+  join(root, "..", "netlify", "blog-post.html"),
+  page({
+    path: "/blogi/@@SLUG@@/",
+    title: "@@TITLE@@",
+    description: "@@DESC@@",
+    body: "@@BODY@@",
+    trail: [
+      { href: "/", label: "Avaleht" },
+      { href: "/blogi/", label: "Blogi" },
+      { href: "/blogi/@@SLUG@@/", label: "@@TITLE@@" },
+    ],
+  }),
+  "utf8"
+);
+await writeFile(
+  join(root, "..", "netlify", "blog-index.html"),
+  page({
+    path: "/blogi/",
+    title: "Blogi · Ameerika autode toomine Eestisse",
+    description:
+      "Artiklid Ameerikast auto toomisest: kulud, tollimaks, oksjonid, mudelivalik ja tarneajad. Praktilised vastused enne USA-st auto tellimist.",
+    body: "@@BODY@@",
+    trail: [
+      { href: "/", label: "Avaleht" },
+      { href: "/blogi/", label: "Blogi" },
+    ],
+  }),
+  "utf8"
+);
+
 /* ---- indexable page list ----
    sitemap.xml and robots.txt are served by the Next app (src/app/sitemap.ts,
    src/app/robots.ts) so blog posts can be included. This just records which
    generated pages belong in them. */
 const indexable = written.filter((w) => !w.noindex);
 await writeFile(
-  join(root, "..", "sitemap-pages.json"),
+  join(root, "..", "netlify", "pages.json"),
   JSON.stringify(indexable.map((w) => w.path), null, 2),
   "utf8"
 );

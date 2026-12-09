@@ -1,0 +1,30 @@
+# Soro publishing endpoints
+/wp-json/soro/v1/*       /.netlify/functions/soro    200
+
+# Blog, rendered from what Soro has published
+/blogi                   /.netlify/functions/blog    200
+/blogi/*                 /.netlify/functions/blog    200
+/sitemap.xml             /.netlify/functions/blog    200
+
+# Legacy URLs
+/index.html              /                              301!
+/telli-auto/             /telli-auto-ameerikast/        301
+/telli-autod-ameerikast/ /telli-auto-ameerikast/        301
+/autod-ameerikast/       /ameerika-autod/               301
+/ameerika-auto/          /ameerika-autod/               301
+/maasturid/              /ameerika-autod/maasturid/     301
+/pikapid/                /ameerika-autod/pikapid/       301
+/lihasautod/             /ameerika-autod/muskelautod/   301
+/muskelautod/            /ameerika-autod/muskelautod/   301
+/ameerika-autod/lihasautod/ /ameerika-autod/muskelautod/ 301
+/elektriautod/           /ameerika-autod/elektriautod/  301
+/hinnad/                 /hinnakiri/                    301
+/faq/                    /kkk/                          301
+/about/                  /meist/                        301
+/contact/                /kontakt/                      301
+
+# Last resort. Netlify has no redirect pattern that matches "<key>.txt" in a
+# single segment, so anything still unmatched goes to the function: it serves
+# the IndexNow key file, or the real 404 page for everything else. Unforced,
+# so every file that exists in public/ is still served straight from the CDN.
+/*                       /.netlify/functions/soro       200

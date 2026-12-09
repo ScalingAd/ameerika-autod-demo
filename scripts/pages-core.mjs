@@ -38,7 +38,7 @@ export const home = () => ({
       <aside class="heroform">
         <div class="heroform__core">
           <h2>Küsi pakkumist</h2>
-          <form class="form" action="/vorm/" method="post" name="kiirparing">
+          <form class="form" action="/aitah/" method="post" name="kiirparing" data-netlify="true" netlify-honeypot="company">
             <input type="hidden" name="form-name" value="kiirparing">
             <p hidden><label>Jäta tühjaks <input name="company"></label></p>
             <div class="field">

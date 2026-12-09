@@ -1,0 +1,53 @@
+User-agent: *
+Allow: /
+Disallow: /aitah/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /aitah/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /aitah/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /aitah/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /aitah/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /aitah/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /aitah/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /aitah/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /aitah/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /aitah/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /aitah/
+
+User-agent: CCBot
+Allow: /
+Disallow: /aitah/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /aitah/
+
+Sitemap: https://ameerikaautod.ee/sitemap.xml
