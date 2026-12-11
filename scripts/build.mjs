@@ -16,7 +16,12 @@ const defs = [
 
 /* ---- guard: titles and descriptions stay inside SERP limits ---- */
 for (const d of defs) {
-  if (d.title.length > 62) throw new Error(`Title too long (${d.title.length}): ${d.path}`);
+  // The SOP wants roughly 200 characters: the first ~60 are what Google shows,
+  // the rest is keyword coverage. The old guard capped titles at 62 and so
+  // enforced the opposite of the playbook.
+  if (d.title.length > 250) throw new Error(`Title too long (${d.title.length}): ${d.path}`);
+  if (!d.noindex && d.title.length < 120)
+    console.log(`  ! lühike pealkiri (${d.title.length}, siht ~200): ${d.path}`);
   if (!d.noindex && (d.description.length < 110 || d.description.length > 158))
     throw new Error(`Description out of range (${d.description.length}): ${d.path}`);
 }

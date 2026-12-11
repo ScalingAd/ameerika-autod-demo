@@ -37,7 +37,7 @@ export const site = {
 
   founder: {
     first: "Rein",
-    fullName: "Rein",                   // perekonnanimi puudu
+    fullName: "Rein Ebber",                   // perekonnanimi puudu
     role: "Asutaja ja ostujuht",
     portrait: "/img/founder/rein-portrait.webp",
     desk: "/img/founder/rein-desk.webp",
@@ -88,6 +88,7 @@ export const footerNav = [
 export const categories = [
   {
     slug: "maasturid",
+    titleTail: "Cadillac Escalade, Chevrolet Tahoe ja Suburban, GMC Yukon Denali, Jeep Grand Cherokee, Ford Expedition",
     metaDesc:
       "Ameerika maasturid Eestisse: Yukon Denali, Tahoe, Suburban, Escalade. Ost USA oksjonitelt, transport, toll ja registreerimine Eestis.",
     label: "Maasturid",
@@ -107,6 +108,7 @@ export const categories = [
   },
   {
     slug: "pikapid",
+    titleTail: "Ford F-150 ja Raptor, Dodge RAM 1500, Chevrolet Silverado, GMC Sierra, Toyota Tundra",
     metaDesc:
       "Ameerika pikapid Eestisse: F-150, Silverado, RAM 1500, Sierra, Tundra. Ost USA oksjonitelt, transport, toll ja registreerimine Eestis N1-kategoorias.",
     label: "Pikapid",
@@ -126,6 +128,7 @@ export const categories = [
   },
   {
     slug: "muskelautod",
+    titleTail: "Ford Mustang GT, Dodge Challenger ja Charger, Chevrolet Camaro SS, klassika ja uued mudelid",
     metaDesc:
       "Ameerika muskelautod ja klassika: Mustang, Camaro, Challenger, Corvette. CARFAX-i kontroll, transport, toll ja tüübikinnitus Eestis.",
     label: "Muskelautod",
@@ -145,6 +148,7 @@ export const categories = [
   },
   {
     slug: "elektriautod",
+    titleTail: "Tesla Model S, 3, X ja Y, Rivian R1T ja R1S, Ford Mustang Mach-E, Chevrolet Silverado EV",
     metaDesc:
       "Ameerika elektriautod Eestisse: F-150 Lightning, Rivian R1T, Silverado EV, Hummer EV. Aku raport, transport, toll ja registreerimine.",
     label: "Elektriautod",

@@ -54,13 +54,18 @@ export const crumbs = (trail) => {
   return `<nav class="crumbs" aria-label="Asukoht lehel">${parts}</nav>`;
 };
 
-export const faqBlock = (items) =>
+/**
+ * Questions and answers both visible. A controlled test in the General SEO SOP
+ * had visible text beating an accordion by 12% in organic sessions, and the AI
+ * crawlers read what is in the HTML either way.
+ */
+export const faqBlock = (items, level = 3) =>
   `<div class="faq">${items
     .map(
-      (f) => `<details>
-      <summary>${esc(f.q)}<i aria-hidden="true"></i></summary>
-      <div class="faq__a"><div><p>${f.a}</p></div></div>
-    </details>`
+      (f) => `<div class="faq__item">
+      <h${level} class="faq__q">${esc(f.q)}</h${level}>
+      <div class="faq__a"><p>${f.a}</p></div>
+    </div>`
     )
     .join("")}</div>`;
 

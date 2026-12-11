@@ -14,8 +14,11 @@ import sanitizeHtml from 'sanitize-html'
 
 const SITE = (process.env.SITE_ORIGIN || 'https://ameerikaautod.ee').replace(/\/$/, '')
 
-const posts = () => getStore('soro-posts')
-const meta = () => getStore('soro-meta')
+// Netlify Blobs reads are eventually consistent by default, which handed the
+// same post id to two articles published minutes apart. The index and the
+// posts are both read straight after being written, so they need strong reads.
+const posts = () => getStore({ name: 'soro-posts', consistency: 'strong' })
+const meta = () => getStore({ name: 'soro-meta', consistency: 'strong' })
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -158,7 +161,9 @@ export default async (req) => {
     dateModified: post.updatedAt || post.publishedAt,
     inLanguage: 'et',
     publisher: { '@id': `${SITE}/#org` },
-    author: { '@id': `${SITE}/#org` },
+    // A real named person, as the SOP requires: an invented or corporate
+    // author on machine-written copy is what Google calls deception.
+    author: { '@type': 'Person', name: 'Rein Ebber', url: `${SITE}/meist/` },
     ...(post.featuredImageUrl ? { image: post.featuredImageUrl } : {}),
     ...(post.focusKeyword ? { keywords: post.focusKeyword } : {}),
   }

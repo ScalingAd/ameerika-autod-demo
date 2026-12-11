@@ -23,8 +23,11 @@ import { getStore } from '@netlify/blobs'
 
 const SITE = (process.env.SITE_ORIGIN || 'https://ameerikaautod.ee').replace(/\/$/, '')
 
-const posts = () => getStore('soro-posts')
-const meta = () => getStore('soro-meta')
+// Netlify Blobs reads are eventually consistent by default, which handed the
+// same post id to two articles published minutes apart. The index and the
+// posts are both read straight after being written, so they need strong reads.
+const posts = () => getStore({ name: 'soro-posts', consistency: 'strong' })
+const meta = () => getStore({ name: 'soro-meta', consistency: 'strong' })
 
 function keyIsValid(req) {
   const expected = process.env.SORO_API_KEY
@@ -56,9 +59,31 @@ const slugify = (s) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 190)
 
+/**
+ * Soro stores our post_id in an integer column, exactly as WordPress would, so
+ * it has to be a number. Returning the slug made Soro's own insert fail after
+ * the article had already published here.
+ *
+ * Ids are derived from the index in memory rather than from a counter blob:
+ * a separate blob is not reliably readable again within the same invocation,
+ * which handed the same id out more than once.
+ */
 async function readIndex() {
-  return (await meta().get('index', { type: 'json' })) || []
+  const index = (await meta().get('index', { type: 'json' })) || []
+  let max = index.reduce((m, x) => Math.max(m, Number(x.postId) || 0), 0)
+  let changed = false
+  for (const entry of index) {
+    if (typeof entry.postId !== 'number') {
+      entry.postId = ++max
+      changed = true
+    }
+  }
+  if (changed) await meta().setJSON('index', index)
+  return index
 }
+
+const nextIdFor = (index) =>
+  index.reduce((m, x) => Math.max(m, Number(x.postId) || 0), 0) + 1
 
 export default async (req) => {
   const url = new URL(req.url)
@@ -150,7 +175,7 @@ export default async (req) => {
   if (p.soro_article_id) {
     const seen = index.find((x) => x.soroArticleId === String(p.soro_article_id))
     if (seen) {
-      return json({ success: true, post_id: seen.slug, ...urls(seen.slug), duplicate: true })
+      return json({ success: true, post_id: seen.postId, ...urls(seen.slug), duplicate: true })
     }
   }
 
@@ -164,7 +189,9 @@ export default async (req) => {
   if (clash) status = 'draft'
 
   const now = new Date().toISOString()
+  const postId = nextIdFor(index)
   const record = {
+    postId,
     slug,
     title: String(p.title),
     contentHtml: String(p.content),
@@ -181,6 +208,7 @@ export default async (req) => {
 
   await posts().setJSON(slug, record)
   index.unshift({
+    postId,
     slug,
     title: record.title,
     excerpt: record.excerpt || record.metaDescription,
@@ -194,7 +222,7 @@ export default async (req) => {
   return json(
     {
       success: true,
-      post_id: slug,
+      post_id: postId,
       ...urls(slug),
       featured_image_id: null,
       ...(clash ? { slug_conflict: true, saved_as_draft: true } : {}),

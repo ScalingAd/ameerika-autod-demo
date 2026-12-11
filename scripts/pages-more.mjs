@@ -17,7 +17,8 @@ export const services = () => {
   const trail = [{ href: "/", label: "Avaleht" }, { href: "/teenused/", label: "Teenused" }];
   return {
     path: "/teenused/",
-    title: "Teenused · auto import Ameerikast algusest lõpuni",
+    title:
+      "Auto import Ameerikast algusest lõpuni · hange USA oksjonitelt, merevedu, tollivormistus, üksiksõiduki tüübikinnitus ja registreerimine Transpordiametis | Autod Ameerikast",
     description:
       "Auto ost USA oksjonitelt, ajaloo ja seisukorra kontroll, merevedu, toll, tüübikinnitus, registreerimine ja kohaletoimetamine. Kuus teenust, üks arve.",
     ogImage: "/img/cars/inspect-lift.webp",
@@ -92,7 +93,8 @@ export const pricing = () => {
   ];
   return {
     path: "/hinnakiri/",
-    title: "Hinnad · mis auto Ameerikast tegelikult maksab",
+    title:
+      "Mis Ameerika auto Eestis tegelikult maksab · oksjonihind, merevedu, tollimaks, käibemaks, tüübikinnitus ja teenustasu lahti kirjutatud, näidisarvutused | Autod Ameerikast",
     description:
       "Läbipaistev hinnakujundus: oksjonihind, transport, tollimaks, käibemaks, tüübikinnitus ja teenustasu. Kolm näidisarvutust: maastur, pikap ja muskelauto.",
     ogImage: "/img/cars/port-ship.webp",
@@ -196,7 +198,8 @@ export const about = () => {
   const trail = [{ href: "/", label: "Avaleht" }, { href: "/meist/", label: "Meist" }];
   return {
     path: "/meist/",
-    title: "Meist · kes su autot Ameerikas ostab",
+    title:
+      "Kes su autot Ameerikas ostab · Rein Ebber käib ise oksjonil ja kontrollib CARFAX ja NMVTIS ajaloo enne iga pakkumist, Motokeskus-MC OÜ, registreeritud 2000 | Autod Ameerikast",
     description:
       "Motokeskus-MC OÜ toob autosid USA-st ja Kanadast Eestisse. Asutaja Rein teeb oksjonil pakkumised ise ja vastab ise sinu kirjadele. Asutatud 2000.",
     ogImage: "/img/founder/rein-desk.webp",
@@ -307,7 +310,8 @@ export const faqPage = () => {
   const faq = ALL_FAQ.map(([q, a]) => ({ q, a }));
   return {
     path: "/kkk/",
-    title: "KKK · Ameerikast auto tellimise küsimused",
+    title:
+      "Ameerikast auto tellimise korduma kippuvad küsimused · tollimaks, käibemaks, tarneaeg, oksjonikonto, Copart ja IAAI, spidomeeter, varuosad | Autod Ameerikast",
     description:
       "14 vastust Ameerikast auto tellimise kohta: hind, tollimaks, käibemaks, tarneaeg, tüübikinnitus, registreerimine, kindlustus, varuosad ja oksjonid.",
     ogImage: "/img/cars/ev-truck.webp",
@@ -317,7 +321,7 @@ export const faqPage = () => {
 ${pageHero({
   kicker: "Korduma kippuvad küsimused",
   h1: 'Kõik, mida<br>enne tellimist<br><span class="mark">teada tasub</span>',
-  lede: "Neliteist küsimust, mida meilt kõige sagedamini küsitakse. Kui sinu küsimust siin ei ole, kirjuta või helista.",
+  lede: "Kaheksateist küsimust, mida meilt kõige sagedamini küsitakse. Kui sinu küsimust siin ei ole, kirjuta või helista.",
   img: "/img/cars/ev-truck.webp",
   alt: "",
   trailHtml: crumbs(trail),
@@ -325,7 +329,7 @@ ${pageHero({
 
 <section class="sec sec--raise">
   <div class="wrap-narrow">
-    ${faqBlock(faq)}
+    ${faqBlock(faq, 2)}
   </div>
 </section>
 
@@ -339,7 +343,8 @@ export const contact = () => {
   const trail = [{ href: "/", label: "Avaleht" }, { href: "/kontakt/", label: "Kontakt" }];
   return {
     path: "/kontakt/",
-    title: "Kontakt · küsi pakkumist Ameerika auto toomiseks",
+    title:
+      "Küsi pakkumist Ameerika auto toomiseks · ütle mudel ja eelarve, saadame sobivad kandidaadid koos fotode, ajalooraporti ja kuluarvutusega paari tööpäevaga | Autod Ameerikast",
     description:
       "Kirjuta mudel ja eelarve ning saadame paari tööpäevaga esimesed sobivad autod. Telefon, e-post ja päringuvorm. Esmane hinnang on tasuta.",
     ogImage: "/img/cars/rivian-white.webp",

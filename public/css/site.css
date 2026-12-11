@@ -545,31 +545,15 @@ body.is-locked{overflow:hidden}
 /* ---------- faq ---------- */
 .faq{border-top:1px solid var(--line-dark)}
 .sec--light .faq{border-color:var(--line-light)}
-.faq details{border-bottom:1px solid var(--line-dark)}
-.sec--light .faq details{border-color:var(--line-light)}
-.faq summary{
-  list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;
-  padding:1.3rem 0;font-family:var(--display);font-weight:700;font-size:clamp(.98rem,.93rem + .3vw,1.12rem);
-  line-height:1.35;letter-spacing:-.005em;transition:color .2s var(--ease-out);
+.faq__item{border-bottom:1px solid var(--line-dark);padding:1.3rem 0}
+.sec--light .faq__item{border-color:var(--line-light)}
+.faq__q{
+  font-family:var(--display);font-weight:700;font-size:clamp(.98rem,.93rem + .3vw,1.12rem);
+  line-height:1.35;letter-spacing:-.005em;margin:0 0 .5rem;color:var(--on-dark-1);
 }
-.faq summary::-webkit-details-marker{display:none}
-@media (hover:hover){.faq summary:hover{color:var(--brand-hi)}.sec--light .faq summary:hover{color:var(--brand)}}
-.faq summary i{
-  flex:none;position:relative;width:22px;height:22px;margin-top:.15em;border-radius:999px;
-  border:1px solid var(--line-dark);transition:transform .34s var(--ease-soft),border-color .25s,background-color .25s;
-}
-.sec--light .faq summary i{border-color:var(--line-light)}
-.faq summary i::before,.faq summary i::after{content:"";position:absolute;inset:50% 5px auto;height:1.6px;background:currentColor;transform:translateY(-50%);border-radius:2px;transition:transform .34s var(--ease-soft)}
-.faq summary i::after{transform:translateY(-50%) rotate(90deg)}
-.faq details[open] summary{color:var(--brand-hi)}
-.sec--light .faq details[open] summary{color:var(--brand)}
-.faq details[open] summary i{background:var(--brand);border-color:var(--brand);color:#fff;transform:rotate(135deg)}
-.faq__a{overflow:hidden;display:grid;grid-template-rows:1fr}
-.faq__a > div{min-height:0;padding-bottom:1.4rem}
-.faq__a p{font-size:.95rem;line-height:1.68;color:var(--on-dark-2);max-width:68ch}
+.sec--light .faq__q{color:var(--on-light-1)}
+.faq__a p{font-size:.95rem;line-height:1.68;color:var(--on-dark-2);max-width:68ch;margin:0}
 .sec--light .faq__a p{color:var(--on-light-2)}
-.faq details[open] .faq__a{animation:faqOpen .34s var(--ease-out)}
-@keyframes faqOpen{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
 
 /* ---------- cta band ---------- */
 .band{position:relative;overflow:hidden;background:var(--ink-800);border-block:1px solid var(--line-dark)}

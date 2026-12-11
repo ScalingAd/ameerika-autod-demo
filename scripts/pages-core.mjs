@@ -12,7 +12,8 @@ const MARQUEE = [
 /* ============================ AVALEHT ============================ */
 export const home = () => ({
   path: "/",
-  title: "Ameerika autod Eestisse · Telli autod Ameerikast",
+  title:
+    "Ameerika autod Eestisse · maasturid, pikapid, muskelautod ja elektriautod USA oksjonitelt · hange, merevedu, tollivormistus, tüübikinnitus ja registreerimine, üks kontaktisik | Autod Ameerikast",
   description:
     "Telli autod Ameerikast: ost USA oksjonitelt, merevedu, toll, tüübikinnitus ja registreerimine Eestis. Maasturid, pikapid, muskelautod. Küsi pakkumist.",
   trail: [{ href: "/", label: "Avaleht" }],
@@ -172,9 +173,10 @@ const HOME_FAQ = [
 /* ============================ TELLI AUTO (money page) ============================ */
 export const order = () => ({
   path: "/telli-auto-ameerikast/",
-  title: "Auto toomine Ameerikast (USA-st) · hind ja tarneaeg",
+  title:
+    "Auto toomine Ameerikast (USA-st) Eestisse · hind, tarneaeg ja kuus sammu oksjonist numbrimärkideni · ilma oksjonikontota ja tolliprobleemideta, Ford, Dodge, GMC, Chevrolet | Autod Ameerikast",
   description:
-    "Auto toomine Ameerikast ilma oksjonikonto ja tolliprobleemideta. Kuus sammu oksjonist Eesti numbrimärkideni, läbipaistev hind, üks kontaktisik.",
+    "Auto toomine Ameerikast ilma oksjonikontota ja tolliprobleemideta. Kuus sammu oksjonist Eesti numbrimärkideni, läbipaistev hind, üks kontaktisik.",
   ogImage: "/img/cars/carrier-truck.webp",
   trail: [{ href: "/", label: "Avaleht" }, { href: "/telli-auto-ameerikast/", label: "Telli auto Ameerikast" }],
   faq: ORDER_FAQ,
@@ -259,7 +261,8 @@ const ORDER_FAQ = [
 /* ============================ AMEERIKA AUTOD (hub) ============================ */
 export const hub = () => ({
   path: "/ameerika-autod/",
-  title: "Ameerika autod · maasturid, pikapid, muskelautod",
+  title:
+    "Ameerika autod Eestis · USA maasturid, pikapid, muskelautod ja elektriautod tellimusel · Cadillac Escalade, Ford F-150, Dodge RAM, Mustang, Chevrolet Silverado, Tesla | Autod Ameerikast",
   description:
     "Ameerika autod Eestisse: GMC Yukon, Ford F-150, Dodge Challenger, Rivian R1T ja sajad teised mudelid. Vaata kategooriaid ja tüüpilisi hindu.",
   ogImage: "/img/cars/suv-escalade.webp",
@@ -351,7 +354,7 @@ export const categoryPages = () =>
     ];
     return {
       path: `/ameerika-autod/${c.slug}/`,
-      title: `${c.h1} · hinnad ja tarneaeg`,
+      title: `${c.h1} · ${c.titleTail} · ost USA oksjonitelt, toll ja registreerimine | Autod Ameerikast`,
       description: c.metaDesc,
       ogImage: c.img,
       trail,
